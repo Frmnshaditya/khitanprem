@@ -121,3 +121,9 @@ a,
     max-height: 58vh;
   }
 }
+
+/* Preserve native Google Maps road tile dimensions against CSS resets */
+.gm-style img,
+.gm-style canvas {
+  max-width: none;
+}

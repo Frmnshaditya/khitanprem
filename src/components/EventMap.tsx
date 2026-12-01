@@ -47,6 +47,17 @@ const EventMapInner: React.FC<EventMapProps & { apiKey: string }> = ({
   }, [apiStatus]);
 
   useEffect(() => {
+    const handleAuthOrQuotaError = () => {
+      setUseEmbedFallback(true);
+      setIsSearching(false);
+    };
+    window.addEventListener('gmp-quota-exceeded', handleAuthOrQuotaError);
+    return () => {
+      window.removeEventListener('gmp-quota-exceeded', handleAuthOrQuotaError);
+    };
+  }, []);
+
+  useEffect(() => {
     if (!placesLib?.Place) return;
 
     let cancelled = false;
@@ -145,6 +156,8 @@ const EventMapInner: React.FC<EventMapProps & { apiKey: string }> = ({
       <>
         <GoogleMap
           mapId="DEMO_MAP_ID"
+          renderingType="RASTER"
+          mapTypeId="roadmap"
           internalUsageAttributionIds={['gmp_mcp_codeassist_v1_aistudio']}
           defaultCenter={coords}
           defaultZoom={16}
@@ -153,6 +166,7 @@ const EventMapInner: React.FC<EventMapProps & { apiKey: string }> = ({
           streetViewControl={false}
           fullscreenControl={false}
           zoomControl={true}
+          style={{ width: '100%', height: '100%' }}
           className="w-full h-full"
         >
           <AdvancedMarker position={coords} title={venue}>

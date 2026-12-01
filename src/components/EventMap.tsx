@@ -58,6 +58,15 @@ const EventMapInner: React.FC<EventMapProps & { apiKey: string }> = ({
   }, []);
 
   useEffect(() => {
+    if (coords || useEmbedFallback) return;
+    const timer = window.setTimeout(() => {
+      setUseEmbedFallback(true);
+      setIsSearching(false);
+    }, 6000);
+    return () => window.clearTimeout(timer);
+  }, [coords, useEmbedFallback]);
+
+  useEffect(() => {
     if (!placesLib?.Place) return;
 
     let cancelled = false;
@@ -135,7 +144,7 @@ const EventMapInner: React.FC<EventMapProps & { apiKey: string }> = ({
 
   const embedSrc = `https://www.google.com/maps/embed/v1/place?key=${encodeURIComponent(
     apiKey
-  )}&q=${encodeURIComponent(`${venue}, ${address}`)}&zoom=16&language=id&region=ID&solution_id=gmp_mcp_codeassist_v1_aistudio`;
+  )}&q=${encodeURIComponent(`${venue}, ${address}`)}&zoom=16&language=id&region=ID`;
 
   if (useEmbedFallback) {
     return (

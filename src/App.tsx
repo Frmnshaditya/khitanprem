@@ -81,6 +81,9 @@ export default function App() {
           !document.hidden
         ) {
           void gamelanAudio.start().then((ok) => {
+            if (ok) {
+              pausedByTabLeaveRef.current = false;
+            }
             setIsMusicPlaying(ok);
           });
         }
@@ -93,31 +96,46 @@ export default function App() {
         once: true,
         passive: true,
       });
+      window.addEventListener('keydown', onResumeGesture, {
+        once: true,
+        passive: true,
+      });
       cleanupGestureRetry = () => {
         window.removeEventListener('pointerdown', onResumeGesture);
         window.removeEventListener('touchstart', onResumeGesture);
+        window.removeEventListener('keydown', onResumeGesture);
       };
     };
 
     const handleLeaveTab = () => {
       clearGestureRetry();
-      if (isMusicPlayingRef.current || gamelanAudio.isPlaying()) {
-        pausedByTabLeaveRef.current = true;
+      if (
+        isMusicPlayingRef.current ||
+        gamelanAudio.isPlaying() ||
+        pausedByTabLeaveRef.current
+      ) {
+        if (!manualPausedRef.current) {
+          pausedByTabLeaveRef.current = true;
+        }
         gamelanAudio.pause();
         setIsMusicPlaying(false);
       }
     };
 
     const handleReturnTab = () => {
+      if (document.hidden || document.visibilityState === 'hidden') return;
+
       if (
         coverPhaseRef.current !== 'cover' &&
         pausedByTabLeaveRef.current &&
         !manualPausedRef.current
       ) {
-        pausedByTabLeaveRef.current = false;
         void gamelanAudio.start().then((ok) => {
           setIsMusicPlaying(ok);
-          if (!ok) {
+          if (ok) {
+            pausedByTabLeaveRef.current = false;
+            clearGestureRetry();
+          } else {
             attachGestureRetry();
           }
         });
@@ -125,7 +143,7 @@ export default function App() {
     };
 
     const handleVisibilityChange = () => {
-      if (document.hidden) {
+      if (document.hidden || document.visibilityState === 'hidden') {
         handleLeaveTab();
       } else {
         handleReturnTab();
@@ -135,12 +153,16 @@ export default function App() {
     document.addEventListener('visibilitychange', handleVisibilityChange);
     window.addEventListener('pagehide', handleLeaveTab);
     window.addEventListener('pageshow', handleReturnTab);
+    document.addEventListener('freeze', handleLeaveTab);
+    document.addEventListener('resume', handleReturnTab);
 
     return () => {
       clearGestureRetry();
       document.removeEventListener('visibilitychange', handleVisibilityChange);
       window.removeEventListener('pagehide', handleLeaveTab);
       window.removeEventListener('pageshow', handleReturnTab);
+      document.removeEventListener('freeze', handleLeaveTab);
+      document.removeEventListener('resume', handleReturnTab);
     };
   }, []);
 

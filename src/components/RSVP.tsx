@@ -93,7 +93,7 @@ export const RSVP: React.FC<RSVPProps> = ({
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="Nama"
-              className="w-full px-4 py-2.5 rounded-[10px] bg-[#FFFFFF] border border-[#D7BB83]/60 text-[13px] font-medium text-[#000000] placeholder:text-[#000000]/45 focus:outline-none focus:border-[#472A1C]"
+              className="w-full px-4 py-2.5 rounded-[10px] bg-[#FFFFFF] border border-[#D7BB83]/60 text-[16px] sm:text-[13.5px] font-medium text-[#000000] placeholder:text-[#000000]/45 focus:outline-none focus:border-[#472A1C]"
             />
           </div>
 
@@ -126,7 +126,7 @@ export const RSVP: React.FC<RSVPProps> = ({
                 id="rsvp-guests"
                 value={guestCount}
                 onChange={(e) => setGuestCount(Number(e.target.value))}
-                className="w-full px-4 py-2.5 rounded-[10px] bg-[#FFFFFF] border border-[#D7BB83]/60 text-[13px] font-medium text-[#000000] focus:outline-none focus:border-[#472A1C]"
+                className="w-full px-4 py-2.5 rounded-[10px] bg-[#FFFFFF] border border-[#D7BB83]/60 text-[16px] sm:text-[13.5px] font-medium text-[#000000] focus:outline-none focus:border-[#472A1C]"
               >
                 {[1, 2, 3, 4, 5].map((count) => (
                   <option key={count} value={count}>
@@ -148,7 +148,7 @@ export const RSVP: React.FC<RSVPProps> = ({
               value={message}
               onChange={(e) => setMessage(e.target.value)}
               placeholder="Berikan Ucapan & Do'a untuk Ananda Rafka..."
-              className="w-full px-4 py-2.5 rounded-[10px] bg-[#FFFFFF] border border-[#D7BB83]/60 text-[13px] font-medium text-[#000000] placeholder:text-[#000000]/45 focus:outline-none focus:border-[#472A1C] resize-none"
+              className="w-full px-4 py-2.5 rounded-[10px] bg-[#FFFFFF] border border-[#D7BB83]/60 text-[16px] sm:text-[13.5px] font-medium text-[#000000] placeholder:text-[#000000]/45 focus:outline-none focus:border-[#472A1C] resize-none"
             />
           </div>
 

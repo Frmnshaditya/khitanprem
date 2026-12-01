@@ -81,17 +81,43 @@
   filter: brightness(1.06);
 }
 
-/* Custom scrollbar for wishes feed */
-.wishes-scroll::-webkit-scrollbar {
-  width: 5px;
+/* Hide visual scrollbars across Chrome, Safari, Edge & Firefox while preserving scroll functionality */
+html,
+body,
+.wishes-scroll,
+* {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
 
-.wishes-scroll::-webkit-scrollbar-track {
-  background: rgba(163, 140, 94, 0.12);
-  border-radius: 9999px;
+html::-webkit-scrollbar,
+body::-webkit-scrollbar,
+.wishes-scroll::-webkit-scrollbar,
+*::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+  background: transparent;
 }
 
-.wishes-scroll::-webkit-scrollbar-thumb {
-  background: rgba(163, 140, 94, 0.55);
-  border-radius: 9999px;
+.wishes-scroll {
+  -webkit-overflow-scrolling: touch;
+}
+
+button,
+a,
+[role="button"] {
+  touch-action: manipulation;
+}
+
+@supports not (height: 100dvh) {
+  .min-h-\[100dvh\] {
+    min-height: 100vh;
+  }
+  .h-\[100dvh\] {
+    height: 100vh;
+  }
+  .max-h-\[58dvh\] {
+    max-height: 58vh;
+  }
 }

@@ -21,7 +21,7 @@ export const ChildProfile: React.FC = () => {
           className="text-center px-4 pb-8"
           initial={{ opacity: 0, y: 50, scale: 0.94 }}
           whileInView={{ opacity: 1, y: 0, scale: 1 }}
-          viewport={{ once: true, amount: 0.25 }}
+          viewport={{ once: true, amount: 0.08 }}
           transition={{ duration: 1.0, ease: REVEAL_EASE }}
         >
           <div className="flex justify-center mb-4">
@@ -33,7 +33,7 @@ export const ChildProfile: React.FC = () => {
             />
           </div>
 
-          <h2 className="font-parisienne text-[38px] text-[#000000] leading-tight">
+          <h2 className="font-parisienne text-[34px] sm:text-[38px] text-[#000000] leading-tight">
             Tasyakuran Khitan
           </h2>
           <p className="font-poppins text-[12px] text-[#000000]/85 leading-relaxed mt-3">
@@ -46,7 +46,7 @@ export const ChildProfile: React.FC = () => {
           className="w-full"
           initial={{ opacity: 0, y: 60, scale: 0.93 }}
           whileInView={{ opacity: 1, y: 0, scale: 1 }}
-          viewport={{ once: true, amount: 0.18 }}
+          viewport={{ once: true, amount: 0.08 }}
           transition={{ duration: 1.0, ease: REVEAL_EASE }}
         >
           <div className="relative flex items-center justify-center py-4 px-5">
@@ -61,18 +61,18 @@ export const ChildProfile: React.FC = () => {
               </div>
 
               {/* Overlapping Gunungan Crest Accent */}
-              <div className="absolute -bottom-5 -right-4 w-16 h-24 text-[#D7BB83] drop-shadow-md pointer-events-none">
+              <div className="absolute -bottom-5 -right-4 w-14 sm:w-16 h-20 sm:h-24 text-[#D7BB83] drop-shadow-md pointer-events-none">
                 <GununganMotif className="w-full h-full" />
               </div>
             </div>
           </div>
 
           {/* Child Typography Details */}
-          <div className="px-6 pt-6 pb-2 text-center">
-            <h3 className="font-parisienne text-[48px] text-[#000000] leading-tight">
+          <div className="px-4 sm:px-6 pt-6 pb-2 text-center">
+            <h3 className="font-parisienne text-[40px] sm:text-[48px] text-[#000000] leading-tight">
               {child.shortName}
             </h3>
-            <p className="font-cormorant text-[21px] font-semibold text-[#000000] mt-1">
+            <p className="font-cormorant text-[19px] sm:text-[21px] font-semibold text-[#000000] mt-1">
               {child.fullName}
             </p>
             <p className="font-poppins text-[11.5px] text-[#5C4324] tracking-wide mt-1.5">

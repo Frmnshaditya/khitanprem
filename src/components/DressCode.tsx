@@ -14,10 +14,10 @@ export const DressCode: React.FC = () => {
         className="max-w-md mx-auto rounded-[20px] bg-[#FFFCF3]/95 px-6 py-8 text-center text-[#000000] shadow-xl border border-[#D7BB83]/45"
         initial={{ opacity: 0, y: 60, scale: 0.93 }}
         whileInView={{ opacity: 1, y: 0, scale: 1 }}
-        viewport={{ once: true, amount: 0.25 }}
+        viewport={{ once: true, amount: 0.08 }}
         transition={{ duration: 1.0, ease: REVEAL_EASE }}
       >
-        <h2 className="font-parisienne text-[38px] text-[#000000] leading-tight">
+        <h2 className="font-parisienne text-[34px] sm:text-[38px] text-[#000000] leading-tight">
           {khitanData.dressCode.title}
         </h2>
 

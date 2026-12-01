@@ -32,10 +32,10 @@ export const Closing: React.FC = () => {
         className="relative z-10 pt-14 px-6 flex justify-center"
         initial={{ opacity: 0, y: 30 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.2 }}
+        viewport={{ once: true, amount: 0.08 }}
         transition={{ duration: 0.9, ease: REVEAL_EASE }}
       >
-        <div className="w-44 sm:w-48 aspect-[3/4] rounded-t-full rounded-b-[16px] bg-[#FAF6EC] p-2 border-2 border-[#D7BB83]/80 shadow-2xl">
+        <div className="w-40 sm:w-48 aspect-[3/4] rounded-t-full rounded-b-[16px] bg-[#FAF6EC] p-2 border-2 border-[#D7BB83]/80 shadow-2xl">
           <div className="w-full h-full rounded-t-full rounded-b-[10px] overflow-hidden bg-[#FFFFFF] flex items-center justify-center">
             <SafeImage
               src={khitanData.childPhoto}
@@ -51,7 +51,7 @@ export const Closing: React.FC = () => {
         className="relative z-10 max-w-md mx-auto px-7 pb-14 pt-8 text-center"
         initial={{ opacity: 0, y: 40 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.25 }}
+        viewport={{ once: true, amount: 0.08 }}
         transition={{ duration: 1.0, ease: REVEAL_EASE }}
       >
         <p className="font-poppins text-[12px] leading-[1.6em] tracking-[0.4px] text-[#FFFFFF]/95">
@@ -68,7 +68,7 @@ export const Closing: React.FC = () => {
           {khitanData.closing.familySignature}
         </p>
 
-        <h2 className="font-parisienne text-[38px] leading-[1.3em] text-[#FFFFFF] mt-2">
+        <h2 className="font-parisienne text-[32px] sm:text-[38px] leading-[1.3em] text-[#FFFFFF] mt-2">
           {khitanData.childTitle}
         </h2>
       </motion.div>

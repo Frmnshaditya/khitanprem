@@ -63,6 +63,7 @@ export const PixelOrnamentAssembly: React.FC<PixelOrnamentAssemblyProps> = ({
   const containerRef = useRef<HTMLDivElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const loadedImageRef = useRef<HTMLImageElement | null>(null);
+  const hasCompletedRef = useRef(false);
 
   const [size, setSize] = useState<{ width: number; height: number }>({
     width: 0,
@@ -92,6 +93,7 @@ export const PixelOrnamentAssembly: React.FC<PixelOrnamentAssemblyProps> = ({
   // Trigger animation after startDelayMs once active
   useEffect(() => {
     if (!started) {
+      hasCompletedRef.current = false;
       setAnimationActive(false);
       return;
     }
@@ -101,7 +103,7 @@ export const PixelOrnamentAssembly: React.FC<PixelOrnamentAssemblyProps> = ({
     return () => window.clearTimeout(timer);
   }, [started, startDelayMs]);
 
-  // Measure rendered container dimensions
+  // Measure rendered container dimensions across devices/orientations
   useEffect(() => {
     const el = containerRef.current;
     if (!el) return;
@@ -117,12 +119,16 @@ export const PixelOrnamentAssembly: React.FC<PixelOrnamentAssemblyProps> = ({
     };
 
     updateSize();
-    const ro = new ResizeObserver(updateSize);
-    ro.observe(el);
-    return () => ro.disconnect();
+    if (typeof ResizeObserver !== 'undefined') {
+      const ro = new ResizeObserver(updateSize);
+      ro.observe(el);
+      return () => ro.disconnect();
+    }
+    window.addEventListener('resize', updateSize);
+    return () => window.removeEventListener('resize', updateSize);
   }, []);
 
-  // Run 4.0s Pixel Ornament Assembly animation on transparent canvas
+  // Run 4.0s Pixel Ornament Assembly animation on HiDPI transparent canvas
   useEffect(() => {
     if (!animationActive || !imageReady || size.width <= 0 || size.height <= 0) {
       return;
@@ -139,9 +145,22 @@ export const PixelOrnamentAssembly: React.FC<PixelOrnamentAssemblyProps> = ({
     const ornHeight = size.height;
     const cw = ornWidth + CANVAS_PAD * 2;
     const ch = ornHeight + CANVAS_PAD * 2;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
 
-    canvas.width = cw;
-    canvas.height = ch;
+    canvas.width = Math.round(cw * dpr);
+    canvas.height = Math.round(ch * dpr);
+
+    const offsetX = CANVAS_PAD;
+    const offsetY = CANVAS_PAD;
+    const centerX = cw / 2;
+    const centerY = ch / 2;
+
+    if (hasCompletedRef.current) {
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, cw, ch);
+      ctx.drawImage(img, offsetX, offsetY, ornWidth, ornHeight);
+      return;
+    }
 
     // Sample pixels from the ornament image at target dimensions
     const offCanvas = document.createElement('canvas');
@@ -153,11 +172,6 @@ export const PixelOrnamentAssembly: React.FC<PixelOrnamentAssemblyProps> = ({
     octx.clearRect(0, 0, ornWidth, ornHeight);
     octx.drawImage(img, 0, 0, ornWidth, ornHeight);
     const imgData = octx.getImageData(0, 0, ornWidth, ornHeight).data;
-
-    const offsetX = CANVAS_PAD;
-    const offsetY = CANVAS_PAD;
-    const centerX = cw / 2;
-    const centerY = ch / 2;
 
     const particles: Particle[] = [];
     for (let y = 0; y < ornHeight; y += PIXEL_SIZE) {
@@ -230,11 +244,11 @@ export const PixelOrnamentAssembly: React.FC<PixelOrnamentAssemblyProps> = ({
       if (startTime === null) startTime = timestamp;
       const elapsedSec = Math.min(DURATION_SEC, (timestamp - startTime) / 1000);
 
-      // Transparent canvas — preserves cover backdrop
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, cw, ch);
 
       if (elapsedSec >= 3.35) {
-        // Draw crisp transparent crown ornament once particles lock in
+        // Draw crisp Retina transparent crown ornament once particles lock in
         ctx.drawImage(img, offsetX, offsetY, ornWidth, ornHeight);
       } else {
         for (let i = 0; i < particles.length; i++) {
@@ -345,6 +359,8 @@ export const PixelOrnamentAssembly: React.FC<PixelOrnamentAssemblyProps> = ({
 
       if (elapsedSec < DURATION_SEC) {
         rafId = requestAnimationFrame(render);
+      } else {
+        hasCompletedRef.current = true;
       }
     };
 
@@ -357,6 +373,7 @@ export const PixelOrnamentAssembly: React.FC<PixelOrnamentAssemblyProps> = ({
       ref={containerRef}
       onClick={() => {
         if (animationActive) {
+          hasCompletedRef.current = false;
           setReplaySeed((n) => n + 1);
         }
       }}
@@ -371,6 +388,7 @@ export const PixelOrnamentAssembly: React.FC<PixelOrnamentAssemblyProps> = ({
           style={{
             width: size.width > 0 ? `${size.width + CANVAS_PAD * 2}px` : '100%',
             height: size.height > 0 ? `${size.height + CANVAS_PAD * 2}px` : '100%',
+            transform: 'translateZ(0)',
           }}
         />
       )}

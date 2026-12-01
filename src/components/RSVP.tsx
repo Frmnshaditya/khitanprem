@@ -63,10 +63,10 @@ export const RSVP: React.FC<RSVPProps> = ({
           className="text-center mb-6"
           initial={{ opacity: 0, y: 50, scale: 0.93 }}
           whileInView={{ opacity: 1, y: 0, scale: 1 }}
-          viewport={{ once: true, amount: 0.25 }}
+          viewport={{ once: true, amount: 0.08 }}
           transition={{ duration: 1.0, ease: REVEAL_EASE }}
         >
-          <h2 className="font-parisienne text-[46px] text-[#000000] leading-tight">
+          <h2 className="font-parisienne text-[38px] sm:text-[46px] text-[#000000] leading-tight">
             Do&apos;a &amp; Ucapan
           </h2>
           <p className="font-poppins text-[12px] text-[#000000]/85 mt-1">
@@ -79,7 +79,7 @@ export const RSVP: React.FC<RSVPProps> = ({
           className="space-y-3.5 font-urbanist"
           initial={{ opacity: 0, y: 40, scale: 0.95 }}
           whileInView={{ opacity: 1, y: 0, scale: 1 }}
-          viewport={{ once: true, amount: 0.2 }}
+          viewport={{ once: true, amount: 0.08 }}
           transition={{ duration: 0.9, ease: REVEAL_EASE }}
         >
           <div>

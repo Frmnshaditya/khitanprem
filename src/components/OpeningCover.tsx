@@ -48,7 +48,7 @@ export const OpeningCover: React.FC<OpeningCoverProps> = ({
   return (
     <motion.div
       id="cover-overlay"
-      className="fixed inset-y-0 right-0 w-full md:w-[40%] lg:w-[40%] z-[90] pointer-events-auto min-h-[100dvh] h-[100dvh] overflow-hidden flex flex-col justify-between bg-[#3E2417] select-none"
+      className="fixed inset-y-0 right-0 w-full lg:w-[42%] z-[90] pointer-events-auto min-h-[100dvh] h-[100dvh] overflow-y-auto overflow-x-hidden flex flex-col justify-between bg-[#3E2417] select-none"
       initial={{ y: '0%', opacity: 1 }}
       animate={
         isExiting
@@ -72,7 +72,7 @@ export const OpeningCover: React.FC<OpeningCoverProps> = ({
       />
 
       {/* Top Crest Ornament (4.0s Pixel Assembly) + Title Block */}
-      <div className="relative z-10 pt-[max(1.75rem,env(safe-area-inset-top))] sm:pt-8 px-6 text-center flex flex-col items-center">
+      <div className="relative z-10 w-full max-w-md mx-auto pt-[max(1.25rem,env(safe-area-inset-top))] sm:pt-7 px-5 text-center flex flex-col items-center shrink-0">
         <motion.div
           animate={
             isExiting
@@ -80,14 +80,15 @@ export const OpeningCover: React.FC<OpeningCoverProps> = ({
               : { opacity: 1, y: 0, scale: 1 }
           }
           transition={{ duration: 0.45, ease: EXIT_EASE }}
-          className="mb-2"
+          className="mb-1.5 sm:mb-2 w-36 sm:w-44"
+          style={{ width: 'min(38vw, 176px, calc(15dvh * 552 / 206))' }}
         >
           <PixelOrnamentAssembly
             imageSrc="/assets/aistudio/image_6ae5ff1e.png"
             alt="Ornamen Mahkota Ukiran Jawa"
             started={true}
             startDelayMs={60}
-            className="w-36 sm:w-44 aspect-[552/206] cursor-pointer"
+            className="w-full aspect-[552/206] cursor-pointer"
           />
         </motion.div>
 
@@ -98,7 +99,7 @@ export const OpeningCover: React.FC<OpeningCoverProps> = ({
         >
           {/* "Walimatul Khitan" calligraphic ink-wipe & soft rise */}
           <motion.p
-            className="font-parisienne text-[24px] sm:text-[27px] text-[#D7BB83] leading-tight drop-shadow-[0_2px_10px_rgba(215,187,131,0.35)]"
+            className="font-parisienne text-[clamp(21px,5.8vw,27px)] text-[#D7BB83] leading-tight drop-shadow-[0_2px_10px_rgba(215,187,131,0.35)]"
             initial={{
               opacity: 0,
               y: 12,
@@ -140,7 +141,7 @@ export const OpeningCover: React.FC<OpeningCoverProps> = ({
           {/* "MUHAMMAD RAFKA" staggered character-by-character royal entrance + golden glint */}
           <motion.h1
             aria-label={khitanData.childTitle}
-            className="font-cormorant text-[24px] sm:text-[28px] font-semibold uppercase tracking-wider text-[#FFFFFF] mt-0.5 flex flex-wrap items-center justify-center"
+            className="font-cormorant text-[clamp(21px,5.8vw,28px)] font-semibold uppercase tracking-wider text-[#FFFFFF] mt-0.5 flex flex-wrap items-center justify-center"
             animate={
               isExiting
                 ? { opacity: 0 }
@@ -184,12 +185,15 @@ export const OpeningCover: React.FC<OpeningCoverProps> = ({
 
       {/* Center Arched Javanese Portrait Frame */}
       <motion.div
-        className="relative z-10 flex flex-col items-center justify-center px-8 my-auto"
+        className="relative z-10 w-full max-w-md mx-auto flex flex-col items-center justify-center px-8 py-3 my-auto shrink-0"
         initial={{ opacity: 0, scale: 0.92, y: 16 }}
         animate={isExiting ? { opacity: 0, scale: 0.95 } : { opacity: 1, scale: 1, y: 0 }}
         transition={{ duration: 0.75, delay: isExiting ? 0 : 0.26, ease: ENTRANCE_EASE }}
       >
-        <div className="relative w-44 sm:w-48 aspect-[3/4] rounded-t-full rounded-b-[18px] bg-[#FAF6EC] p-2 border-2 border-[#D7BB83]/85 shadow-[0_18px_45px_rgba(0,0,0,0.55)]">
+        <div
+          className="relative aspect-[3/4] rounded-t-full rounded-b-[18px] bg-[#FAF6EC] p-2 border-2 border-[#D7BB83]/85 shadow-[0_18px_45px_rgba(0,0,0,0.55)]"
+          style={{ width: 'min(46vw, 196px, calc(33dvh * 3 / 4))' }}
+        >
           <div className="w-full h-full rounded-t-full rounded-b-[12px] overflow-hidden border border-[#A38C5E]/40 bg-[#FFFFFF] flex items-center justify-center">
             <SafeImage
               src={khitanData.childPhoto}
@@ -203,7 +207,7 @@ export const OpeningCover: React.FC<OpeningCoverProps> = ({
 
       {/* Bottom Guest Salutation & Buka Undangan Button */}
       <motion.div
-        className="relative z-10 pb-[max(2rem,calc(env(safe-area-inset-bottom)+1.25rem))] sm:pb-10 px-8 text-center flex flex-col items-center"
+        className="relative z-10 w-full max-w-md mx-auto pb-[max(1.5rem,calc(env(safe-area-inset-bottom)+1rem))] sm:pb-9 px-8 text-center flex flex-col items-center shrink-0"
         initial={{ opacity: 0, y: 20 }}
         animate={isExiting ? { opacity: 0, y: 20 } : { opacity: 1, y: 0 }}
         transition={{ duration: 0.65, delay: isExiting ? 0 : 0.34, ease: ENTRANCE_EASE }}

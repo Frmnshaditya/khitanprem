@@ -73,7 +73,7 @@ export const Countdown: React.FC = () => {
         className="relative z-10 max-w-md mx-auto rounded-[20px] bg-[#472A1C]/95 px-6 py-10 text-center text-[#FFFFFF] shadow-2xl border border-[#D7BB83]/30"
         initial={{ opacity: 0, y: 60, scale: 0.93 }}
         whileInView={{ opacity: 1, y: 0, scale: 1 }}
-        viewport={{ once: true, amount: 0.2 }}
+        viewport={{ once: true, amount: 0.08 }}
         transition={{ duration: 1.0, ease: REVEAL_EASE }}
       >
         <div className="flex justify-center mb-3">
@@ -85,7 +85,7 @@ export const Countdown: React.FC = () => {
           />
         </div>
 
-        <h2 className="font-parisienne text-[42px] text-[#FFFFFF] leading-tight">
+        <h2 className="font-parisienne text-[36px] sm:text-[42px] text-[#FFFFFF] leading-tight">
           Save The Date
         </h2>
 
@@ -102,7 +102,7 @@ export const Countdown: React.FC = () => {
                 key={unit.label}
                 className="rounded-[10px] bg-[#D7BB83] py-2.5 px-1.5 flex flex-col items-center justify-center"
               >
-                <span className="font-cormorant text-[28px] font-bold text-[#472A1C] tabular-nums leading-none">
+                <span className="font-cormorant text-[24px] sm:text-[28px] font-bold text-[#472A1C] tabular-nums leading-none">
                   {String(unit.value).padStart(2, '0')}
                 </span>
                 <span className="font-poppins text-[10px] font-medium text-[#472A1C] mt-1">

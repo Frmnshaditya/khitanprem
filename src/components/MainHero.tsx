@@ -96,8 +96,11 @@ export const MainHero: React.FC<MainHeroProps> = ({ isRevealed }) => {
       )}
 
       {/* Layer 1 & 5 (z-40): 4.0s Pixel Assembly Transparent Carved Frame + Center Lockup */}
-      <div className="pointer-events-none relative z-40 w-full flex flex-col items-center justify-center px-4 -mt-20 sm:-mt-24">
-        <div className="relative w-[76%] max-w-[320px] sm:max-w-[340px] max-h-[58dvh] aspect-[712/980] flex items-center justify-center">
+      <div className="pointer-events-none relative z-40 w-full flex flex-col items-center justify-center px-4 -mt-16 sm:-mt-22">
+        <div
+          className="relative aspect-[712/980] flex items-center justify-center"
+          style={{ width: 'min(76%, 340px, calc(54dvh * 712 / 980))' }}
+        >
           <PixelFrameAssembly
             imageSrc="/assets/aistudio/image_0d21adab.png"
             alt="Bingkai Ukiran Adat Jawa"
@@ -109,7 +112,7 @@ export const MainHero: React.FC<MainHeroProps> = ({ isRevealed }) => {
           {showKolomPertama && (
             <div className="kolomPertama pointer-events-none absolute inset-x-[17%] inset-y-[15%] flex flex-col items-center justify-center text-center">
               <motion.p
-                className="font-parisienne text-[22px] sm:text-[26px] text-[#472A1C] mb-1.5 drop-shadow-[0_1px_2px_rgba(255,252,243,0.9)]"
+                className="font-parisienne text-[clamp(18px,5.2vw,26px)] text-[#472A1C] mb-1 sm:mb-1.5 drop-shadow-[0_1px_2px_rgba(255,252,243,0.9)]"
                 initial={{ opacity: 0, scale: 0.65 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ duration: 0.45, delay: 0.1, ease: REGAL_EASE }}
@@ -118,7 +121,7 @@ export const MainHero: React.FC<MainHeroProps> = ({ isRevealed }) => {
               </motion.p>
 
               <motion.h2
-                className="font-cormorant text-[34px] sm:text-[40px] font-bold uppercase text-[#5C3A14] leading-none tracking-wider drop-shadow-[0_1px_2px_rgba(255,252,243,0.9)]"
+                className="font-cormorant text-[clamp(26px,8.2vw,40px)] font-bold uppercase text-[#5C3A14] leading-none tracking-wider drop-shadow-[0_1px_2px_rgba(255,252,243,0.9)]"
                 initial={{ opacity: 0, scale: 0.65 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ duration: 0.45, delay: 0.25, ease: REGAL_EASE }}
@@ -127,7 +130,7 @@ export const MainHero: React.FC<MainHeroProps> = ({ isRevealed }) => {
               </motion.h2>
 
               <motion.p
-                className="font-cormorant text-[14px] sm:text-[16px] font-semibold tracking-[0.15em] uppercase text-[#472A1C] mt-1.5 whitespace-nowrap drop-shadow-[0_1px_2px_rgba(255,252,243,0.9)]"
+                className="font-cormorant text-[clamp(11px,3.4vw,16px)] font-semibold tracking-[0.14em] uppercase text-[#472A1C] mt-1.5 whitespace-nowrap drop-shadow-[0_1px_2px_rgba(255,252,243,0.9)]"
                 initial={{ opacity: 0, scale: 0.65 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ duration: 0.45, delay: 0.4, ease: REGAL_EASE }}
@@ -136,7 +139,7 @@ export const MainHero: React.FC<MainHeroProps> = ({ isRevealed }) => {
               </motion.p>
 
               <motion.p
-                className="font-cormorant text-[14px] sm:text-[16px] font-bold tracking-[3px] text-[#472A1C] mt-3 whitespace-nowrap drop-shadow-[0_1px_2px_rgba(255,252,243,0.9)]"
+                className="font-cormorant text-[clamp(11.5px,3.5vw,16px)] font-bold tracking-[2.5px] sm:tracking-[3px] text-[#472A1C] mt-2.5 sm:mt-3 whitespace-nowrap drop-shadow-[0_1px_2px_rgba(255,252,243,0.9)]"
                 initial={{ opacity: 0, scale: 0.65 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ duration: 0.45, delay: 0.55, ease: REGAL_EASE }}
@@ -163,7 +166,7 @@ export const MainHero: React.FC<MainHeroProps> = ({ isRevealed }) => {
           src={rumahJogloImg}
           alt="Rumah Adat Jawa Joglo"
           referrerPolicy="no-referrer"
-          className="w-[62vw] max-w-[265px] max-h-[20vh] h-auto object-contain drop-shadow-[0_14px_24px_rgba(45,26,12,0.5)]"
+          className="w-[min(56vw,255px)] max-h-[19dvh] h-auto object-contain drop-shadow-[0_14px_24px_rgba(45,26,12,0.5)]"
         />
       </motion.div>
 
@@ -186,7 +189,7 @@ export const MainHero: React.FC<MainHeroProps> = ({ isRevealed }) => {
           src="/assets/aistudio/image_980b3fac.png"
           alt="Ilustrasi Anak Khitan Kiri"
           referrerPolicy="no-referrer"
-          className="w-[68px] sm:w-[86px] h-auto object-contain select-none drop-shadow-[0_8px_14px_rgba(45,26,12,0.38)]"
+          className="w-[clamp(52px,14vw,86px)] h-auto object-contain select-none drop-shadow-[0_8px_14px_rgba(45,26,12,0.38)]"
         />
       </motion.div>
 
@@ -208,7 +211,7 @@ export const MainHero: React.FC<MainHeroProps> = ({ isRevealed }) => {
           src="/assets/aistudio/image_980b3fac.png"
           alt="Ilustrasi Anak Khitan Kanan"
           referrerPolicy="no-referrer"
-          className="w-[68px] sm:w-[86px] h-auto object-contain -scale-x-100 select-none drop-shadow-[0_8px_14px_rgba(45,26,12,0.38)]"
+          className="w-[clamp(52px,14vw,86px)] h-auto object-contain -scale-x-100 select-none drop-shadow-[0_8px_14px_rgba(45,26,12,0.38)]"
         />
       </motion.div>
 

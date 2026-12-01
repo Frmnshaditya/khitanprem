@@ -18,7 +18,7 @@ export const EventDetails: React.FC = () => {
           className="relative overflow-hidden rounded-[6px] bg-[#FFFCF3] px-5 sm:px-6 py-8 text-center text-[#1F1A17] shadow-xl border border-[#C9A86A]/75"
           initial={{ opacity: 0, y: 60, scale: 0.93 }}
           whileInView={{ opacity: 1, y: 0, scale: 1 }}
-          viewport={{ once: true, amount: 0.15 }}
+          viewport={{ once: true, amount: 0.08 }}
           transition={{ duration: 0.95, delay: idx * 0.1, ease: REVEAL_EASE }}
         >
           {/* Subtle vintage etched Javanese floral/woodland backdrop texture matching reference */}
@@ -30,16 +30,16 @@ export const EventDetails: React.FC = () => {
           </div>
 
           <div className="relative z-10">
-            <h3 className="font-parisienne text-[32px] text-[#472A1C] leading-tight">
+            <h3 className="font-parisienne text-[28px] sm:text-[32px] text-[#472A1C] leading-tight">
               {event.title}
             </h3>
 
             <div className="w-10 h-px bg-[#C9A86A]/80 mx-auto my-3" aria-hidden="true" />
 
-            <p className="font-cormorant text-[25px] font-medium tracking-[0.06em] uppercase text-[#1F1A17] leading-snug">
+            <p className="font-cormorant text-[21px] sm:text-[25px] font-medium tracking-[0.06em] uppercase text-[#1F1A17] leading-snug">
               {event.day}
             </p>
-            <p className="font-cormorant text-[24px] font-medium tracking-[0.05em] uppercase text-[#1F1A17] leading-snug mt-0.5">
+            <p className="font-cormorant text-[20px] sm:text-[24px] font-medium tracking-[0.05em] uppercase text-[#1F1A17] leading-snug mt-0.5">
               {event.date}
             </p>
             <p className="font-poppins text-[13.5px] font-normal text-[#2D241E] mt-1.5">

@@ -15,7 +15,7 @@ export const Milestones: React.FC = () => {
         className="max-w-md mx-auto rounded-[20px] bg-[#FFFCF3] px-5 py-9 text-center text-[#000000] shadow-xl"
         initial={{ opacity: 0, y: 60, scale: 0.93 }}
         whileInView={{ opacity: 1, y: 0, scale: 1 }}
-        viewport={{ once: true, amount: 0.15 }}
+        viewport={{ once: true, amount: 0.08 }}
         transition={{ duration: 1.0, ease: REVEAL_EASE }}
       >
         {/* Top Wayang Gunungan Crest */}
@@ -28,7 +28,7 @@ export const Milestones: React.FC = () => {
           />
         </div>
 
-        <h2 className="font-parisienne text-[36px] text-[#000000] leading-tight mb-6">
+        <h2 className="font-parisienne text-[32px] sm:text-[36px] text-[#000000] leading-tight mb-6">
           Jejak Tumbuh Kembang
         </h2>
 
@@ -39,10 +39,10 @@ export const Milestones: React.FC = () => {
               className="rounded-[16px] bg-[#FFFCF3] border border-[#D7BB83]/45 px-5 py-5 text-center shadow-[0_6px_18px_rgba(71,42,28,0.06)]"
               initial={{ opacity: 0, y: 36, scale: 0.95 }}
               whileInView={{ opacity: 1, y: 0, scale: 1 }}
-              viewport={{ once: true, amount: 0.2 }}
+              viewport={{ once: true, amount: 0.08 }}
               transition={{ duration: 0.85, delay: idx * 0.08, ease: REVEAL_EASE }}
             >
-              <h3 className="font-cormorant text-[24px] font-semibold text-[#000000]">
+              <h3 className="font-cormorant text-[21px] sm:text-[24px] font-semibold text-[#000000]">
                 {item.year} <span aria-hidden="true">·</span> {item.title}
               </h3>
               <p className="font-poppins text-[12px] text-[#000000]/85 leading-relaxed mt-2">

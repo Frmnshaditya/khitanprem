@@ -24,7 +24,7 @@ export const QuranicVerse: React.FC = () => {
           className="relative z-10 mx-4 -mb-12 rounded-[20px] overflow-hidden shadow-[0_14px_34px_rgba(0,0,0,0.45)] border-2 border-[#D7BB83]/75 bg-[#FAF6EC] p-3 aspect-[4/5]"
           initial={{ opacity: 0, y: 60, scale: 0.93 }}
           whileInView={{ opacity: 1, y: 0, scale: 1 }}
-          viewport={{ once: true, amount: 0.2 }}
+          viewport={{ once: true, amount: 0.08 }}
           transition={{ duration: 1.0, ease: REVEAL_EASE }}
         >
           <div className="w-full h-full rounded-[14px] overflow-hidden border border-[#A38C5E]/35 bg-[#FFFFFF] flex items-center justify-center">
@@ -45,14 +45,14 @@ export const QuranicVerse: React.FC = () => {
           }}
           initial={{ opacity: 0, y: 60, scale: 0.93 }}
           whileInView={{ opacity: 1, y: 0, scale: 1 }}
-          viewport={{ once: true, amount: 0.2 }}
+          viewport={{ once: true, amount: 0.08 }}
           transition={{ duration: 1.0, delay: 0.1, ease: REVEAL_EASE }}
         >
           <JawaMotifTop className="w-full h-12 mx-auto mb-3 opacity-80" />
 
           {/* Monogram Initial: R with Javanese divider */}
           <div className="flex flex-col items-center justify-center mb-4">
-            <span className="font-cormorant text-[50px] font-medium text-[#D7BB83] leading-none">
+            <span className="font-cormorant text-[44px] sm:text-[50px] font-medium text-[#D7BB83] leading-none">
               {khitanData.child.initial}
             </span>
             <JavaneseDivider className="my-2" />
@@ -61,7 +61,7 @@ export const QuranicVerse: React.FC = () => {
           <p
             dir="rtl"
             lang="ar"
-            className="font-serif text-[19px] leading-[1.9] text-[#000000] mb-4"
+            className="font-serif text-[17px] sm:text-[19px] leading-[1.9] text-[#000000] mb-4"
           >
             {khitanData.quranicVerse.arabic}
           </p>

@@ -60,10 +60,10 @@ export const Gallery: React.FC = () => {
           className="text-center mb-6"
           initial={{ opacity: 0, y: 40, scale: 0.94 }}
           whileInView={{ opacity: 1, y: 0, scale: 1 }}
-          viewport={{ once: true, amount: 0.3 }}
+          viewport={{ once: true, amount: 0.08 }}
           transition={{ duration: 1.0, ease: REVEAL_EASE }}
         >
-          <h2 className="font-parisienne text-[38px] text-[#FFFFFF] leading-tight">
+          <h2 className="font-parisienne text-[34px] sm:text-[38px] text-[#FFFFFF] leading-tight">
             Galeri &amp; Momen
           </h2>
           <JavaneseDivider light className="mt-2 mb-0" />
@@ -74,7 +74,7 @@ export const Gallery: React.FC = () => {
           className="mb-2.5"
           initial={{ opacity: 0, y: 50, scale: 0.93 }}
           whileInView={{ opacity: 1, y: 0, scale: 1 }}
-          viewport={{ once: true, amount: 0.2 }}
+          viewport={{ once: true, amount: 0.08 }}
           transition={{ duration: 1.0, ease: REVEAL_EASE }}
         >
           <button
@@ -98,7 +98,7 @@ export const Gallery: React.FC = () => {
           className="grid grid-cols-2 gap-2.5"
           initial={{ opacity: 0, y: 50, scale: 0.93 }}
           whileInView={{ opacity: 1, y: 0, scale: 1 }}
-          viewport={{ once: true, amount: 0.2 }}
+          viewport={{ once: true, amount: 0.08 }}
           transition={{ duration: 1.0, delay: 0.1, ease: REVEAL_EASE }}
         >
           {[1, 2].map((idx) => (

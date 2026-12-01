@@ -63,6 +63,7 @@ export const PixelFrameAssembly: React.FC<PixelFrameAssemblyProps> = ({
   const containerRef = useRef<HTMLDivElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const loadedImageRef = useRef<HTMLImageElement | null>(null);
+  const hasCompletedRef = useRef(false);
 
   const [size, setSize] = useState<{ width: number; height: number }>({
     width: 0,
@@ -92,6 +93,7 @@ export const PixelFrameAssembly: React.FC<PixelFrameAssemblyProps> = ({
   // Trigger animation after startDelayMs once hero motion starts
   useEffect(() => {
     if (!started) {
+      hasCompletedRef.current = false;
       setAnimationActive(false);
       return;
     }
@@ -101,7 +103,7 @@ export const PixelFrameAssembly: React.FC<PixelFrameAssemblyProps> = ({
     return () => window.clearTimeout(timer);
   }, [started, startDelayMs]);
 
-  // Measure rendered container dimensions
+  // Measure rendered container dimensions across devices/orientations
   useEffect(() => {
     const el = containerRef.current;
     if (!el) return;
@@ -117,12 +119,16 @@ export const PixelFrameAssembly: React.FC<PixelFrameAssemblyProps> = ({
     };
 
     updateSize();
-    const ro = new ResizeObserver(updateSize);
-    ro.observe(el);
-    return () => ro.disconnect();
+    if (typeof ResizeObserver !== 'undefined') {
+      const ro = new ResizeObserver(updateSize);
+      ro.observe(el);
+      return () => ro.disconnect();
+    }
+    window.addEventListener('resize', updateSize);
+    return () => window.removeEventListener('resize', updateSize);
   }, []);
 
-  // Run 4.0s Pixel Frame Assembly animation on transparent canvas
+  // Run 4.0s Pixel Frame Assembly animation on HiDPI transparent canvas
   useEffect(() => {
     if (!animationActive || !imageReady || size.width <= 0 || size.height <= 0) {
       return;
@@ -139,9 +145,23 @@ export const PixelFrameAssembly: React.FC<PixelFrameAssemblyProps> = ({
     const frameHeight = size.height;
     const cw = frameWidth + CANVAS_PAD * 2;
     const ch = frameHeight + CANVAS_PAD * 2;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
 
-    canvas.width = cw;
-    canvas.height = ch;
+    canvas.width = Math.round(cw * dpr);
+    canvas.height = Math.round(ch * dpr);
+
+    const offsetX = CANVAS_PAD;
+    const offsetY = CANVAS_PAD;
+    const centerX = cw / 2;
+    const centerY = ch / 2;
+
+    // If animation already completed and only viewport resized, draw final crisp frame immediately
+    if (hasCompletedRef.current) {
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, cw, ch);
+      ctx.drawImage(img, offsetX, offsetY, frameWidth, frameHeight);
+      return;
+    }
 
     // Sample pixels from the actual transparent carved frame image
     const offCanvas = document.createElement('canvas');
@@ -153,11 +173,6 @@ export const PixelFrameAssembly: React.FC<PixelFrameAssemblyProps> = ({
     octx.clearRect(0, 0, frameWidth, frameHeight);
     octx.drawImage(img, 0, 0, frameWidth, frameHeight);
     const imgData = octx.getImageData(0, 0, frameWidth, frameHeight).data;
-
-    const offsetX = CANVAS_PAD;
-    const offsetY = CANVAS_PAD;
-    const centerX = cw / 2;
-    const centerY = ch / 2;
 
     const particles: Particle[] = [];
     for (let y = 0; y < frameHeight; y += PIXEL_SIZE) {
@@ -226,11 +241,11 @@ export const PixelFrameAssembly: React.FC<PixelFrameAssemblyProps> = ({
       if (startTime === null) startTime = timestamp;
       const elapsedSec = Math.min(DURATION_SEC, (timestamp - startTime) / 1000);
 
-      // Transparent canvas — preserves underlying Javanese woodland backdrop
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, cw, ch);
 
       if (elapsedSec >= 3.35) {
-        // Draw full razor-sharp transparent carved frame once particles lock in
+        // Draw full razor-sharp Retina transparent carved frame once particles lock in
         ctx.drawImage(img, offsetX, offsetY, frameWidth, frameHeight);
       } else {
         for (let i = 0; i < particles.length; i++) {
@@ -329,6 +344,8 @@ export const PixelFrameAssembly: React.FC<PixelFrameAssemblyProps> = ({
 
       if (elapsedSec < DURATION_SEC) {
         rafId = requestAnimationFrame(render);
+      } else {
+        hasCompletedRef.current = true;
       }
     };
 
@@ -341,6 +358,7 @@ export const PixelFrameAssembly: React.FC<PixelFrameAssemblyProps> = ({
       ref={containerRef}
       onClick={() => {
         if (animationActive) {
+          hasCompletedRef.current = false;
           setReplaySeed((n) => n + 1);
         }
       }}
@@ -355,6 +373,7 @@ export const PixelFrameAssembly: React.FC<PixelFrameAssemblyProps> = ({
           style={{
             width: size.width > 0 ? `${size.width + CANVAS_PAD * 2}px` : '100%',
             height: size.height > 0 ? `${size.height + CANVAS_PAD * 2}px` : '100%',
+            transform: 'translateZ(0)',
           }}
         />
       )}

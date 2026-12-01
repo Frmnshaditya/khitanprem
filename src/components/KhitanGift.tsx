@@ -63,10 +63,10 @@ export const KhitanGift: React.FC = () => {
         <motion.div
           initial={{ opacity: 0, y: 40, scale: 0.95 }}
           whileInView={{ opacity: 1, y: 0, scale: 1 }}
-          viewport={{ once: true, amount: 0.25 }}
+          viewport={{ once: true, amount: 0.08 }}
           transition={{ duration: 0.85, ease: REVEAL_EASE }}
         >
-          <h2 className="font-cormorant text-[40px] font-light tracking-wide text-[#35251D] leading-tight">
+          <h2 className="font-cormorant text-[34px] sm:text-[40px] font-light tracking-wide text-[#35251D] leading-tight">
             Amplop Digital
           </h2>
 
@@ -85,9 +85,9 @@ export const KhitanGift: React.FC = () => {
                 key={`${bank.accountNumber}-${idx}`}
                 initial={{ opacity: 0, y: 32, scale: 0.96 }}
                 whileInView={{ opacity: 1, y: 0, scale: 1 }}
-                viewport={{ once: true, amount: 0.2 }}
+                viewport={{ once: true, amount: 0.08 }}
                 transition={{ duration: 0.75, delay: idx * 0.1, ease: REVEAL_EASE }}
-                className="relative overflow-hidden rounded-[16px] bg-gradient-to-br from-[#FFFFFF] via-[#F5F6F7] to-[#E6E8EA] border border-[#E5E3DE] px-6 py-5 shadow-[0_10px_28px_rgba(53,37,29,0.09)]"
+                className="relative overflow-hidden rounded-[16px] bg-gradient-to-br from-[#FFFFFF] via-[#F5F6F7] to-[#E6E8EA] border border-[#E5E3DE] px-4 sm:px-6 py-5 shadow-[0_10px_28px_rgba(53,37,29,0.09)]"
               >
                 <svg
                   className="pointer-events-none absolute inset-0 w-full h-full"
